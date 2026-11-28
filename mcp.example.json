@@ -1,0 +1,23 @@
+{
+  "server_name": "local-exec-mcp",
+  "host": "127.0.0.1",
+  "port": 8765,
+  "transport": "streamable-http",
+  "auth": {
+    "mode": "bearer-token",
+    "token_env": "MCP_ACCESS_TOKEN"
+  },
+  "workspace_root": "./sandbox_workspace",
+  "allowed_commands": [
+    "python",
+    "node",
+    "ls",
+    "dir"
+  ],
+  "require_confirmation_for_exec": true,
+  "colab": {
+    "headless_enabled": true,
+    "max_retries": 2,
+    "auto_release_on_finish": true
+  }
+}
