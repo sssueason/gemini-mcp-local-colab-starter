@@ -1,0 +1,90 @@
+{
+  "meta": {
+    "title": "Gemini 网页与 App 接入本地执行与 Colab 实例",
+    "output_file": "output_final.mp4",
+    "specs": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "transition_frames": 10,
+      "outro_transition_frames": 10,
+      "intro_fade_frames": 12,
+      "outro_fade_frames": 20,
+      "target_video_bitrate": "3800k"
+    },
+    "audio": {
+      "bgm_file": "",
+      "bgm_fade_in_sec": 1.0,
+      "bgm_fade_out_sec": 2.0,
+      "duck_transition_sec": 0.35
+    }
+  },
+  "shots": [
+    {
+      "shot_id": 1,
+      "chapter": "00 · 前置痛点",
+      "kind": "image_card",
+      "frames": 630,
+      "transition_out": "slide_left",
+      "transition_frames_out": 10,
+      "vo_offset_sec": 0.3,
+      "vo_max_dur_sec": 19.8,
+      "voiceover": "你是不是也遇到过这种情况？Gemini 网页版或手机 App 聊得再顺，它却碰不到你本地电脑里的文件和命令，最后还得靠人手动搬运；结果账号里的 Token 额度明明够用，却没能充分调动起来干重活。今天我们就用最小化路线，让 Gemini 网页和 App 真正获得本地执行能力。"
+    },
+    {
+      "shot_id": 2,
+      "chapter": "01 · 本地暴露 MCP 公网入口",
+      "kind": "image_card",
+      "frames": 495,
+      "transition_out": "wipe_right",
+      "transition_frames_out": 10,
+      "vo_offset_sec": 0.4,
+      "vo_max_dur_sec": 15.2,
+      "voiceover": "最小化复现的第一步，是在本地把 MCP 服务跑起来，监听本机端口，再通过安全隧道暴露成一个公网可访问的 HTTPS 地址。记住把端口单独划出来，别跟电脑上已有的服务撞车，这样云端才能稳稳连上。"
+    },
+    {
+      "shot_id": 3,
+      "chapter": "02 · 接入连接器与安全边界",
+      "kind": "image_card",
+      "frames": 555,
+      "transition_out": "slide_left",
+      "transition_frames_out": 10,
+      "vo_offset_sec": 0.4,
+      "vo_max_dur_sec": 17.5,
+      "voiceover": "接着打开 Gemini 网页端的连接器设置，填好 MCP 地址完成授权绑定；只要是同一个账号，网页端配好之后，手机 Gemini App 也能跟着一起用。安全边界一定要提前设好：只放行必要目录、拦住敏感文件，关键写操作和命令执行保留确认。"
+    },
+    {
+      "shot_id": 4,
+      "chapter": "03 · 命令传输与本地执行",
+      "kind": "image_card",
+      "frames": 510,
+      "transition_out": "slide_bottom",
+      "transition_frames_out": 10,
+      "vo_offset_sec": 0.4,
+      "vo_max_dur_sec": 16.0,
+      "voiceover": "命令传过去执行的流程其实很直观：你在对话里布置任务，Gemini 发起 Tool Call，请求顺着加密通道传到本地 MCP 服务端；本地 Agent 拿到参数后执行命令或读写文件，再把运行结果和状态回传给模型继续往下推。"
+    },
+    {
+      "shot_id": 5,
+      "chapter": "04 · Colab 调用与闭环停机",
+      "kind": "image_card",
+      "frames": 735,
+      "transition_out": "fade",
+      "transition_frames_out": 10,
+      "vo_offset_sec": 0.4,
+      "vo_max_dur_sec": 23.2,
+      "voiceover": "搭好之后怎么用？拿调用 Colab 跑任务举个例子：本地先准备好脚本和输入，通过无头方式触发 Colab 远端执行，脚本里别写交互式挂载。一旦跑出 Traceback 报错，让 Agent 自动看日志改脚本重跑，控好重试上限；算力任务一跑完立刻停机释放资源，把结果写回本地或云盘，把 Token 额度真正用在刀刃上。"
+    },
+    {
+      "shot_id": 6,
+      "chapter": "05 · 核心总结",
+      "kind": "image_card",
+      "frames": 680,
+      "transition_out": "outro_fade",
+      "transition_frames_out": 0,
+      "vo_offset_sec": 0.4,
+      "vo_max_dur_sec": 21.0,
+      "voiceover": "一句话总结：先把本地 MCP 端口和公网 HTTPS 通道搭稳，再在 Gemini 网页端完成鉴权接入与目录安全边界，随后就能用 Tool Call 驱动本地执行与 Colab 这类云端算力，按日志闭环排错、结束及时停机并留存结果，让 Gemini 网页、App 与 Token 额度真正跑出闭环生产力。"
+    }
+  ]
+}
