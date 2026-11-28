@@ -23,23 +23,3 @@
 * `mcp_local_bridge.py` — 最小化工作区边界校验、文件读写工具示例与限次重试闭环骨架脚本。
 * `mcp.example.json` — 已脱敏的 MCP 服务端与安全边界示例配置。
 * `README.md` — 仓库中文说明文档。
-
----
-
-## 三、本地自检与推送公开仓库
-
-1. **本机快速自检边界与示例工具**：
-
-```bash
-python mcp_local_bridge.py --config mcp.example.json --check-boundary
-```
-
-2. **首次提交并推送到 GitHub 公开仓库（Public）**：
-
-```powershell
-git config user.name "你的名字或GitHub用户名"
-git config user.email "你的邮箱或GitHub提供的noreply邮箱"
-git add .
-git commit -m "feat: minimal MCP local execution and Colab workflow"
-gh repo create gemini-mcp-local-colab-starter --public --source=. --remote=origin --push
-```
